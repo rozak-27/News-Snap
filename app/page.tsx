@@ -1,65 +1,122 @@
-import Image from "next/image";
+import Header from '../components/header'
+import Footer from '../components/footer'
+import SideBar from '../components/sideBar'
+import ArticleCard from '../components/articleCard'
+import { articles } from '../data/articles'
 
-export default function Home() {
+const heroArticle = articles[0]
+const featuredArticles = articles.slice(1, 4)
+const gridArticles = articles.slice(4, 8)
+
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div style={{ minHeight: '100vh', background: 'var(--cream)' }}>
+      <Header />
+
+      <main>
+        {/* Hero */}
+        <section className="max-w-7xl mx-auto px-6 pt-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="lg:col-span-8">
+              <ArticleCard article={heroArticle} variant="hero" />
+            </div>
+            <div className="lg:col-span-4 border-l flex flex-col" style={{ borderColor: 'var(--border)' }}>
+              {featuredArticles.map((article, i) => (
+                <div key={article.id} className={`px-5 ${i < featuredArticles.length - 1 ? 'pb-5 mb-5 border-b' : ''}`} style={{ borderColor: 'var(--border)' }}>
+                  <ArticleCard article={article} variant="horizontal" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Divider */}
+        <div className="max-w-7xl mx-auto px-6 my-8">
+          <div className="ornament-line" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+        {/* Content + Sidebar */}
+        <section className="max-w-7xl mx-auto px-6 pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-8">
+              {/* Berita Pilihan */}
+              <div className="ornament-double mb-6">
+                <h2 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.4rem', fontWeight: 700, paddingBottom: '4px' }}>
+                  Berita Pilihan
+                </h2>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+                {featuredArticles.map((article) => (
+                  <ArticleCard key={article.id} article={article} variant="featured" />
+                ))}
+              </div>
+
+              {/* Pull quote */}
+              <div className="pull-quote my-8">
+                "Jurnalisme yang baik adalah ketika kita berani memberitakan yang benar, bukan yang mudah."
+              </div>
+
+              {/* Berita Terbaru */}
+              <div className="ornament-double mb-6">
+                <h2 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.4rem', fontWeight: 700, paddingBottom: '4px' }}>
+                  Berita Terbaru
+                </h2>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                {gridArticles.map((article) => (
+                  <ArticleCard key={article.id} article={article} variant="standard" />
+                ))}
+              </div>
+
+              {/* Load more */}
+              <div className="text-center mt-12">
+                <button
+                  className="px-10 py-3 border-2 text-sm font-bold uppercase tracking-widest transition-all hover:bg-[var(--ink)] hover:text-white"
+                  style={{ fontFamily: 'DM Sans, sans-serif', borderColor: 'var(--ink)', color: 'var(--ink)', letterSpacing: '0.15em' }}
+                >
+                  Muat Lebih Banyak
+                </button>
+              </div>
+            </div>
+
+            {/* Sidebar */}
+            <div className="lg:col-span-4">
+              <div className="sticky top-6">
+                <SideBar />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Dark section */}
+        <section style={{ background: 'var(--ink)', padding: '60px 0' }}>
+          <div className="max-w-7xl mx-auto px-6">
+            <div className="flex items-center gap-4 mb-8">
+              <h2 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.6rem', fontWeight: 700, color: 'white' }}>
+                Semua Kategori
+              </h2>
+              <div className="flex-1 h-px" style={{ background: 'rgba(255,255,255,0.15)' }} />
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-px" style={{ background: 'rgba(255,255,255,0.08)' }}>
+              {articles.map((article) => (
+                <div key={article.id} className="p-5 group cursor-pointer" style={{ background: 'var(--ink)' }}>
+                  <span style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.62rem', color: '#b8860b', textTransform: 'uppercase', letterSpacing: '0.15em', display: 'block', marginBottom: '8px' }}>
+                    {article.category}
+                  </span>
+                  <h4 className="group-hover:opacity-60 transition-opacity" style={{ fontFamily: 'Playfair Display, serif', fontSize: '0.9rem', fontWeight: 700, color: 'var(--cream)', lineHeight: 1.35 }}>
+                    {article.title}
+                  </h4>
+                  <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.7rem', color: 'var(--cream)', opacity: 0.3, marginTop: '8px' }}>
+                    {article.readTime}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
+
+      <Footer />
     </div>
-  );
+  )
 }
