@@ -1,31 +1,44 @@
-import { articles, categories } from '../data/articles'
+import { articles } from '../data/articles'
 
-const tags = ['G20', 'Pilkada 2027', 'IKN', 'AI', 'Ekonomi Digital', 'Piala AFF', 'Batik', 'BRICS', 'Startup']
+const tags = ['G20', 'IKN', 'AI', 'Startup', 'Ekonomi Digital', 'Piala AFF', 'Batik', 'BRICS', 'El Niño']
 
 export default function SideBar() {
   return (
-    <aside className="space-y-10">
+    <aside className="space-y-6">
+
       {/* Trending */}
-      <div>
-        <div className="ornament-double mb-5">
-          <h3 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.2rem', fontWeight: 700, color: 'var(--ink)', paddingBottom: '4px' }}>
-            Paling Banyak Dibaca
+      <div className="glass rounded-2xl p-5" style={{ border: '1px solid rgba(255,255,255,0.08)' }}>
+        <div className="flex items-center gap-2 mb-5">
+          <div className="w-1 h-5 rounded-full" style={{ background: 'linear-gradient(180deg, #3b82f6, #06b6d4)' }} />
+          <h3 style={{ fontFamily: 'var(--font-ui)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-secondary)' }}>
+            Trending
           </h3>
         </div>
-        <div className="space-y-5">
+        <div className="space-y-4">
           {articles.slice(0, 5).map((article, i) => (
-            <div key={article.id} className="flex gap-3 items-start group cursor-pointer">
-              <span style={{ fontFamily: 'Playfair Display, serif', fontSize: '2.2rem', fontWeight: 900, color: i === 0 ? 'var(--accent-red)' : 'var(--border)', lineHeight: 1, flexShrink: 0 }}>
+            <div key={article.id} className="flex gap-3 group cursor-pointer">
+              <span style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: '1.8rem',
+                fontWeight: 700,
+                lineHeight: 1,
+                flexShrink: 0,
+                marginTop: '2px',
+                background: i === 0 ? 'linear-gradient(135deg, #3b82f6, #06b6d4)' : 'none',
+                WebkitBackgroundClip: i === 0 ? 'text' : 'none',
+                WebkitTextFillColor: i === 0 ? 'transparent' : 'rgba(255,255,255,0.15)',
+                backgroundClip: i === 0 ? 'text' : 'none',
+              }}>
                 {String(i + 1).padStart(2, '0')}
               </span>
               <div>
-                <span style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.65rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                <p style={{ fontFamily: 'var(--font-ui)', fontSize: '0.62rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                   {article.category}
-                </span>
-                <h4 className="group-hover:text-red-700 transition-colors" style={{ fontFamily: 'Playfair Display, serif', fontSize: '0.88rem', fontWeight: 700, color: 'var(--ink)', lineHeight: 1.3, marginTop: '2px' }}>
+                </p>
+                <h4 className="group-hover:text-blue-400 transition-colors" style={{ fontFamily: 'var(--font-display)', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.3, marginTop: '2px' }}>
                   {article.title}
                 </h4>
-                <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.7rem', color: 'var(--text-secondary)', marginTop: '3px' }}>
+                <p style={{ fontFamily: 'var(--font-ui)', fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: '3px' }}>
                   {article.readTime} baca
                 </p>
               </div>
@@ -35,56 +48,46 @@ export default function SideBar() {
       </div>
 
       {/* Subscribe */}
-      <div className="p-5" style={{ background: 'var(--ink)' }}>
-        <h3 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.2rem', fontWeight: 700, color: 'white', marginBottom: '8px' }}>
-          Baca Tanpa Batas
-        </h3>
-        <p style={{ fontFamily: 'Source Serif 4, serif', fontSize: '0.85rem', color: '#ddd0b8', lineHeight: 1.6, opacity: 0.7, marginBottom: '16px' }}>
-          Akses seluruh arsip dan liputan eksklusif hanya dengan berlangganan.
-        </p>
-        <button className="w-full py-2.5 font-bold text-xs tracking-widest uppercase text-white" style={{ background: 'var(--accent-red)', fontFamily: 'DM Sans, sans-serif', letterSpacing: '0.15em' }}>
-          Berlangganan Sekarang
-        </button>
-        <p className="text-center mt-2" style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.68rem', color: 'var(--cream)', opacity: 0.3 }}>
-          Mulai dari Rp 29.000 / bulan
-        </p>
+      <div className="rounded-2xl overflow-hidden relative" style={{ background: 'linear-gradient(135deg, rgba(59,130,246,0.15), rgba(139,92,246,0.15))', border: '1px solid rgba(59,130,246,0.2)' }}>
+        <div className="absolute inset-0 opacity-30" style={{ background: 'radial-gradient(ellipse at top right, rgba(59,130,246,0.4), transparent 70%)' }} />
+        <div className="relative p-6">
+          <div className="w-8 h-8 rounded-lg mb-3 flex items-center justify-center" style={{ background: 'rgba(59,130,246,0.3)' }}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" strokeWidth="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" />
+            </svg>
+          </div>
+          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 600, color: 'white', marginBottom: '6px' }}>
+            Akses Premium
+          </h3>
+          <p style={{ fontFamily: 'var(--font-ui)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.5)', lineHeight: 1.6, marginBottom: '16px', fontWeight: 300 }}>
+            Baca tanpa batas, tanpa iklan. Liputan mendalam eksklusif.
+          </p>
+          <button className="w-full py-2.5 rounded-xl font-semibold text-xs tracking-wider uppercase text-white transition-opacity hover:opacity-85"
+            style={{ background: 'linear-gradient(135deg, #3b82f6, #06b6d4)', fontFamily: 'var(--font-ui)', letterSpacing: '0.1em' }}>
+            Mulai Gratis 7 Hari
+          </button>
+        </div>
       </div>
 
       {/* Tags */}
-      <div>
-        <div className="ornament-double mb-4">
-          <h3 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.2rem', fontWeight: 700, color: 'var(--ink)', paddingBottom: '4px' }}>
+      <div className="glass rounded-2xl p-5" style={{ border: '1px solid rgba(255,255,255,0.08)' }}>
+        <div className="flex items-center gap-2 mb-4">
+          <div className="w-1 h-5 rounded-full" style={{ background: 'linear-gradient(180deg, #8b5cf6, #06b6d4)' }} />
+          <h3 style={{ fontFamily: 'var(--font-ui)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-secondary)' }}>
             Topik Hangat
           </h3>
         </div>
         <div className="flex flex-wrap gap-2">
           {tags.map((tag) => (
-            <button key={tag} className="px-3 py-1.5 border hover:bg-[var(--ink)] hover:text-white transition-all"
-              style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.72rem', borderColor: 'var(--border)', color: 'var(--text-secondary)' }}>
+            <button key={tag}
+              className="px-3 py-1.5 rounded-full text-xs transition-all hover:bg-white/15"
+              style={{ fontFamily: 'var(--font-ui)', fontSize: '0.72rem', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: 'var(--text-secondary)' }}>
               #{tag}
             </button>
           ))}
         </div>
       </div>
 
-      {/* Rubrik */}
-      <div>
-        <div className="ornament-double mb-4">
-          <h3 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.2rem', fontWeight: 700, color: 'var(--ink)', paddingBottom: '4px' }}>
-            Rubrik
-          </h3>
-        </div>
-        <ul>
-          {categories.slice(1).map((cat) => (
-            <li key={cat.slug} className="border-b" style={{ borderColor: 'var(--border)' }}>
-              <button className="w-full flex justify-between items-center py-2.5 hover:text-red-700 transition-colors">
-                <span style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.85rem', fontWeight: 500 }}>{cat.name}</span>
-                <span style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.72rem', color: 'var(--text-secondary)' }}>{cat.count} artikel</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
     </aside>
   )
 }

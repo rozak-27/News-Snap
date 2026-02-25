@@ -1,100 +1,77 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
-import { categories } from '../data/articles'
+
+const navItems = ['Politik', 'Ekonomi', 'Teknologi', 'Olahraga', 'Budaya', 'Dunia']
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [active, setActive] = useState('')
 
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 60)
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  const dateStr = new Date().toLocaleDateString('id-ID', {
-    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+  const now = new Date().toLocaleDateString('id-ID', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
   })
 
   return (
-    <>
-      {/* Ticker */}
-      <div style={{ background: '#c0392b', height: '36px', overflow: 'hidden' }} className="flex items-center">
-        <div
-          className="flex-shrink-0 px-4 h-full flex items-center text-white text-xs font-bold tracking-widest uppercase"
-          style={{ background: 'rgba(0,0,0,0.25)', fontFamily: 'DM Sans, sans-serif' }}
-        >
-          TERKINI
-        </div>
-        <div className="overflow-hidden flex-1 relative h-full">
-          <div className="animate-ticker whitespace-nowrap flex items-center h-full text-white text-sm" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-            <span className="mx-8">🔴 Bank Indonesia tahan suku bunga acuan di 6,25%</span>
-            <span className="mx-4">◆</span>
-            <span className="mx-8">Timnas Indonesia lolos ke final Piala AFF 2026</span>
-            <span className="mx-4">◆</span>
-            <span className="mx-8">Startup AI AgriSense raih pendanaan Seri B Rp 500 miliar</span>
-            <span className="mx-4">◆</span>
-            <span className="mx-8">Batik Pemalang masuk daftar Warisan Budaya UNESCO</span>
-          </div>
-        </div>
-      </div>
+    <header
+      style={{
+        background: 'rgba(8,12,20,0.85)',
+        backdropFilter: 'blur(24px)',
+        WebkitBackdropFilter: 'blur(24px)',
+        borderBottom: '1px solid rgba(255,255,255,0.07)',
+      }}
+    >
+      <div className="max-w-7xl mx-auto px-6">
 
-      <header style={{ background: 'var(--cream)', borderBottom: '1px solid var(--border)' }} className={scrolled ? 'shadow-md' : ''}>
         {/* Top bar */}
-        <div className="border-b py-2 px-6" style={{ borderColor: 'var(--border)' }}>
-          <div className="max-w-7xl mx-auto flex justify-between items-center">
-            <span style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-              {dateStr}
-            </span>
-            <div className="flex gap-4">
-              {['Masuk', 'Daftar'].map((t) => (
-                <button key={t} style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                  {t}
-                </button>
-              ))}
-              <button
-                className="px-3 py-1 text-white text-xs font-bold tracking-widest uppercase"
-                style={{ background: 'var(--accent-red)', fontFamily: 'DM Sans, sans-serif' }}
-              >
-                Berlangganan
-              </button>
-            </div>
-          </div>
+        <div className="flex justify-between items-center py-2 border-b" style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
+          <span style={{ fontFamily: 'var(--font-ui)', fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 300 }}>
+            {now}
+          </span>
         </div>
 
-        {/* Logo */}
-        <div className="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
-          <div style={{ fontFamily: 'Source Serif 4, serif', fontStyle: 'italic', fontSize: '0.85rem', color: 'var(--text-secondary)', opacity: 0.7 }}>
-            "Kejujuran adalah jiwa dari berita"
-          </div>
-          <Link href="/" className="text-center">
-            <h1 style={{
-              fontFamily: 'Playfair Display, Georgia, serif',
-              fontSize: 'clamp(1.8rem, 5vw, 3rem)',
-              fontWeight: 900,
-              color: 'var(--ink)',
-              letterSpacing: '-0.02em',
-              lineHeight: 1,
-            }}>
-              Nusantara Post
-            </h1>
-            <div className="ornament-line mt-1" />
-            <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.6rem', letterSpacing: '0.35em', color: 'var(--text-secondary)', textTransform: 'uppercase', marginTop: '4px' }}>
-              Kabar Terpercaya, Setiap Hari
-            </p>
-          </Link>
-          <div className="flex items-center gap-3">
-            <button onClick={() => setSearchOpen(!searchOpen)} className="p-2 hover:opacity-60 transition-opacity">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        {/* Logo centered */}
+        <div className="flex justify-center items-center py-6 relative">
+          <div className="absolute left-0">
+            <button
+              onClick={() => setSearchOpen(!searchOpen)}
+              className="p-2 rounded-full transition-all hover:bg-white/10"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
               </svg>
             </button>
-            <button onClick={() => setMenuOpen(!menuOpen)} className="p-2 hover:opacity-60 transition-opacity md:hidden">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+          </div>
+
+          <Link href="/" className="text-center">
+            <h1
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'clamp(2rem, 5vw, 3.2rem)',
+                fontWeight: 700,
+                letterSpacing: '-0.03em',
+                lineHeight: 1,
+                background: 'linear-gradient(135deg, #ffffff 0%, rgba(255,255,255,0.75) 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+              }}
+            >
+              Nusantara Post
+            </h1>
+            <div className="mt-2 mx-auto" style={{ height: '1px', width: '120px', background: 'linear-gradient(90deg, transparent, rgba(59,130,246,0.8), rgba(6,182,212,0.8), transparent)' }} />
+            <p style={{ fontFamily: 'var(--font-ui)', fontSize: '0.55rem', letterSpacing: '0.45em', color: 'var(--text-muted)', marginTop: '6px', textTransform: 'uppercase' }}>
+              Kabar Terpercaya · Setiap Hari
+            </p>
+          </Link>
+
+          <div className="absolute right-0">
+            <button className="p-2 rounded-full transition-all hover:bg-white/10" style={{ color: 'var(--text-secondary)' }}>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
               </svg>
             </button>
           </div>
@@ -102,37 +79,43 @@ export default function Header() {
 
         {/* Search */}
         {searchOpen && (
-          <div className="border-t px-6 py-3" style={{ borderColor: 'var(--border)' }}>
-            <div className="max-w-xl mx-auto">
+          <div className="pb-3">
+            <div className="max-w-lg mx-auto relative">
               <input
                 autoFocus
                 type="text"
                 placeholder="Cari berita..."
-                className="w-full bg-transparent border-b-2 py-2 text-lg outline-none"
-                style={{ fontFamily: 'Source Serif 4, serif', borderColor: 'var(--ink)', color: 'var(--ink)' }}
+                className="w-full px-5 py-3 text-sm outline-none rounded-xl"
+                style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.15)', color: 'white', fontFamily: 'var(--font-ui)' }}
               />
             </div>
           </div>
         )}
 
         {/* Nav */}
-        <nav style={{ background: 'var(--ink)' }} className={menuOpen ? 'block' : 'hidden md:block'}>
-          <div className="max-w-7xl mx-auto px-6">
-            <ul className="flex flex-wrap">
-              {categories.slice(1).map((cat) => (
-                <li key={cat.slug}>
-                  <button
-                    className="px-5 py-3 text-xs font-medium uppercase tracking-widest transition-colors hover:text-yellow-300"
-                    style={{ fontFamily: 'DM Sans, sans-serif', color: 'rgba(250,246,239,0.8)', letterSpacing: '0.1em' }}
-                  >
-                    {cat.name}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <nav className="flex items-center justify-center gap-1 pb-2">
+          {navItems.map((item) => (
+            <button
+              key={item}
+              onClick={() => setActive(active === item ? '' : item)}
+              className="px-4 py-2 rounded-lg transition-all"
+              style={{
+                fontFamily: 'var(--font-ui)',
+                letterSpacing: '0.08em',
+                fontSize: '0.7rem',
+                fontWeight: 500,
+                textTransform: 'uppercase',
+                color: active === item ? 'white' : 'var(--text-secondary)',
+                background: active === item ? 'rgba(59,130,246,0.2)' : 'transparent',
+                border: active === item ? '1px solid rgba(59,130,246,0.3)' : '1px solid transparent',
+              }}
+            >
+              {item}
+            </button>
+          ))}
         </nav>
-      </header>
-    </>
+
+      </div>
+    </header>
   )
 }
